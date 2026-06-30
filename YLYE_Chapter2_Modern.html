@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2 — You Are a Business · Your License, Your Empire</title>
+</head>
+<body style="margin:0;background:#f4f3f0;">
+
+<!-- ============================================================= -->
+<!--  TEACHABLE INSTRUCTIONS                                       -->
+<!--  Open your lesson > add a "Code" / Custom HTML block, then    -->
+<!--  copy EVERYTHING between the two markers below into it.       -->
+<!--  (Do NOT copy the <!DOCTYPE>, <html>, <head> or <body> tags.) -->
+<!-- ============================================================= -->
+
+<!-- ========================== PASTE START ========================== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ---- ROOT (everything scoped under .yle so it never fights Teachable) ---- */
+.yle{
+  --gold:#C8A150;--gold-light:#E4C67E;--gold-deep:#9A7322;
+  --bg:#0C0C0E;--panel:#16161A;--panel-2:#1B1B21;--hair:rgba(255,255,255,.09);
+  --text:#EDEAE3;--muted:#9C988D;--faint:#6E6B63;--white:#FFFFFF;
+  --teal:#3FC7B4;--violet:#9A86F0;--coral:#F0796B;--pink:#E8729F;--sky:#56AEDE;--amber:#E8B24C;--sage:#4FCB93;
+  background:var(--bg);color:var(--text);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:18px;line-height:1.82;font-weight:400;-webkit-font-smoothing:antialiased;
+  max-width:880px;width:100%;margin:0 auto;border-radius:22px;overflow:hidden;
+  text-align:left;letter-spacing:.002em;
+}
+.yle *,.yle *::before,.yle *::after{box-sizing:border-box;margin:0;padding:0}
+.yle button{font:inherit;background:none;border:none;color:inherit;cursor:pointer;letter-spacing:inherit}
+.yle a{color:inherit;text-decoration:none}
+.yle ::selection{background:rgba(200,161,80,.3);color:#fff}
+
+.yle-body{padding:6px 44px 76px}
+.yle-read{max-width:660px;margin:0 auto}
+
+.yle-anim .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}
+.yle-anim .reveal.visible{opacity:1;transform:none}
+.yle-shown .reveal{opacity:1!important;transform:none!important;transition:none!important}
+.yle-shown .sp-card,.yle-shown .bridge-card,.yle-shown .pillar-card{opacity:1!important;transform:none!important;transition:none!important}
+
+/* ---------------- HERO ---------------- */
+.yle-hero{position:relative;overflow:hidden}
+.yle-hero-bg{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#141419 0,#141419 13px,#191920 13px,#191920 26px)}
+.yle-hero-grad{position:absolute;inset:0;background:
+  radial-gradient(120% 80% at 50% 0%,rgba(200,161,80,.16),transparent 60%),
+  linear-gradient(180deg,rgba(12,12,14,.55) 0%,rgba(12,12,14,.78) 55%,rgba(12,12,14,.97) 100%)}
+.yle-hero-inner{position:relative;z-index:2;padding:86px 40px 78px;text-align:center}
+.cover-eyebrow{font-size:11px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:42px}
+.cover-title-main{font-family:'Playfair Display',serif;font-size:54px;font-weight:900;color:#fff;line-height:1.02;display:block;letter-spacing:-.01em}
+.cover-title-gold{font-family:'Playfair Display',serif;font-size:54px;font-weight:600;font-style:italic;color:var(--gold-light);line-height:1.1;display:block}
+.cover-rule{width:54px;height:1px;background:var(--gold);margin:30px auto}
+.cover-chapter-label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.cover-chapter-title{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;color:#fff;line-height:1.25;margin-bottom:28px}
+.cover-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--gold-light);max-width:540px;margin:0 auto 34px;line-height:1.6;padding:20px 0;border-top:1px solid rgba(200,161,80,.28);border-bottom:1px solid rgba(200,161,80,.28)}
+.cover-byline{font-size:12px;color:var(--faint);letter-spacing:.08em}
+
+/* ---------------- SECTION DIVIDER ---------------- */
+.yle-sec{display:flex;align-items:baseline;gap:16px;margin:78px 0 26px}
+.yle-sec-idx{font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--gold);flex-shrink:0}
+.yle-sec-label{font-size:11.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.yle-sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--hair),transparent)}
+
+/* ---------------- TYPE ---------------- */
+.yle h2{font-family:'Playfair Display',serif;font-size:33px;font-weight:700;color:#fff;line-height:1.18;margin-bottom:22px;letter-spacing:-.01em;text-wrap:balance}
+.yle h3{font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;margin:34px 0 12px}
+.yle p{margin-bottom:20px;color:var(--text);font-size:18px;line-height:1.82;text-wrap:pretty}
+.yle p strong{color:#fff;font-weight:600}
+.yle-lead{font-size:20px;color:#fff;line-height:1.7}
+.yle-pull{font-family:'Playfair Display',serif;font-size:26px;font-style:italic;color:var(--gold-light);line-height:1.4;margin:34px 0;text-align:center}
+
+.callout{border-left:2px solid var(--gold);padding:22px 26px;background:linear-gradient(135deg,rgba(200,161,80,.07),rgba(200,161,80,.02));border-radius:0 10px 10px 0;margin:34px 0;font-size:17px;color:var(--text);line-height:1.7}
+.callout strong{color:var(--gold);font-weight:600;display:block;margin-bottom:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.key-point{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:30px 34px;margin:42px 0}
+.key-point p{color:var(--text);font-size:19px;font-weight:400;line-height:1.65;margin:0}
+.key-point p em{color:var(--gold-light);font-style:italic}
+
+ul.clist{list-style:none;margin:18px 0 26px}
+ul.clist li{padding:14px 0 14px 30px;position:relative;font-size:17px;color:var(--text);border-bottom:1px solid var(--hair);line-height:1.6}
+ul.clist li:last-child{border-bottom:none}
+ul.clist li strong{color:#fff;font-weight:600}
+ul.clist li::before{content:'';position:absolute;left:2px;top:24px;width:8px;height:1px;background:var(--gold)}
+
+.fig-label{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 16px;display:flex;align-items:center;gap:12px}
+.fig-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(200,161,80,.3),transparent)}
+.fig-note{font-size:12px;color:var(--faint);margin-top:14px;line-height:1.55;font-style:italic}
+
+/* ---------------- FIG 1: VS TABLE ---------------- */
+.vs-table{border:1px solid var(--hair);border-radius:14px;overflow:hidden;margin:8px 0 8px}
+.vs-header{display:grid;grid-template-columns:1fr 50px 1fr;background:rgba(255,255,255,.03);border-bottom:1px solid var(--hair)}
+.vs-h-cell{padding:15px 18px;font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);text-align:center}
+.vs-h-cell.r{color:var(--gold)}
+.vs-row{display:grid;grid-template-columns:1fr 50px 1fr;border-bottom:1px solid var(--hair)}
+.vs-row:last-child{border-bottom:none}
+.vs-cell{padding:15px 18px;font-size:14px;line-height:1.55}
+.vs-cell.left{color:var(--muted)}
+.vs-cell.right{color:var(--text)}
+.vs-cell.mid{display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:15px}
+
+/* ---------------- FIG 2: FOUR PILLARS ---------------- */
+.pillars-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 8px}
+.pillar-card{background:var(--panel);border:1px solid var(--hair);border-radius:14px;overflow:hidden}
+.yle-anim .pillar-card{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.yle-anim .pillar-card.animated{opacity:1;transform:none}
+.pillar-top{height:3px}
+.pt1{background:var(--violet)}.pt2{background:var(--gold)}.pt3{background:var(--teal)}.pt4{background:var(--coral)}
+.pillar-body{padding:24px 22px}
+.pillar-num{font-family:'Playfair Display',serif;font-size:40px;font-weight:900;line-height:1;margin-bottom:12px}
+.pn1{color:var(--violet)}.pn2{color:var(--gold-light)}.pn3{color:var(--teal)}.pn4{color:var(--coral)}
+.pillar-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:9px;line-height:1.3}
+.pillar-desc{font-size:13.5px;color:var(--muted);line-height:1.62}
+
+/* ---------------- FIG 3: PIPELINE ---------------- */
+.pipeline-table{border:1px solid var(--hair);border-radius:14px;overflow:hidden;margin:8px 0 8px}
+.pt-head{display:grid;grid-template-columns:140px 1fr 76px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--hair)}
+.pt-head span{padding:14px;font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.pt-head span:last-child{text-align:center}
+.pt-row{display:grid;grid-template-columns:140px 1fr 76px;border-bottom:1px solid var(--hair)}
+.pt-row:last-child{border-bottom:none}
+.pt-cell{padding:16px 14px;font-size:13.5px;line-height:1.55;color:var(--text)}
+.pt-cat{font-weight:700}
+.pt-count{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;color:var(--gold-light)}
+.pt-foot{display:grid;grid-template-columns:140px 1fr 76px;background:rgba(200,161,80,.07);border-top:1px solid rgba(200,161,80,.18)}
+.pt-foot .l{padding:16px 14px;font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center}
+.pt-foot .m{padding:16px 14px;font-size:13.5px;color:var(--text);display:flex;align-items:center}
+.pt-foot .big{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;color:var(--gold-light)}
+
+/* ---------------- FIG 4: INCOME STACK ---------------- */
+.income-table{border:1px solid var(--hair);border-radius:14px;overflow:hidden;margin:8px 0 8px}
+.it-head{display:grid;grid-template-columns:92px 1fr 1fr 124px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--hair)}
+.it-head span{padding:13px 14px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.it-head span:last-child{text-align:center}
+.it-row{display:grid;grid-template-columns:92px 1fr 1fr 124px;border-bottom:1px solid var(--hair)}
+.it-row:last-child{border-bottom:none}
+.it-cell{padding:16px 14px;font-size:13px;line-height:1.55;color:var(--text)}
+.it-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 8px;gap:7px}
+.it-badge{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#0c0c0e}
+.sb1{background:var(--violet)}.sb2{background:var(--gold)}.sb3{background:var(--teal)}
+.it-stage-name{font-size:11px;color:var(--muted);font-style:italic}
+.it-income{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px}
+.si1{color:var(--violet)}.si2{color:var(--gold-light)}.si3{color:var(--teal)}
+.it-income small{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:400;color:var(--faint)}
+
+/* ---------------- FIG 5: RESUME VS BRAND ---------------- */
+.rb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 8px}
+.rb-card{background:var(--panel);border:1px solid var(--hair);border-radius:14px;overflow:hidden}
+.rb-card.brand{border-color:rgba(200,161,80,.28)}
+.rb-top{height:3px}
+.rb-top.resume{background:var(--muted)}.rb-top.brand{background:var(--gold)}
+.rb-cbody{padding:22px 20px}
+.rb-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.rb-card.resume .rb-title{color:var(--text)}
+.rb-card.brand .rb-title{color:var(--gold-light)}
+.rb-sub{font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;display:block;margin-bottom:16px;color:var(--muted)}
+.rb-item{padding:10px 0;border-bottom:1px solid var(--hair);font-size:13px;line-height:1.5;color:var(--text);display:flex;gap:10px}
+.rb-item:last-of-type{border-bottom:none}
+.rb-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;margin-top:6px}
+.rb-card.resume .rb-dot{background:var(--muted)}
+.rb-card.brand .rb-dot{background:var(--gold)}
+.rb-cnote{margin-top:14px;padding:11px 13px;border-radius:8px;font-size:11.5px;font-style:italic;line-height:1.5}
+.rb-card.resume .rb-cnote{background:rgba(255,255,255,.03);color:var(--muted)}
+.rb-card.brand .rb-cnote{background:rgba(200,161,80,.08);color:var(--gold-light)}
+
+/* ---------------- STORY TABS (shared) ---------------- */
+.story-mod{background:var(--panel);border-radius:16px;overflow:hidden;border:1px solid var(--hair);margin:18px 0}
+.story-tabs-row{display:flex;border-bottom:1px solid var(--hair);overflow-x:auto}
+.s-tab{flex:1;padding:16px 10px;text-align:center;font-size:12px;font-weight:600;color:var(--muted);transition:color .2s;white-space:nowrap;min-width:84px;letter-spacing:.02em}
+.s-tab:hover{color:var(--text)}
+.s-tab.active{color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+.story-scene{display:none;padding:30px 32px}
+.story-scene.active{display:block;animation:yfade .4s ease}
+@keyframes yfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scene-title{font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:#fff;margin-bottom:14px;line-height:1.3}
+.scene-text{font-size:16px;color:var(--text);line-height:1.74;margin-bottom:16px}
+.scene-takeaway{border-left:2px solid var(--gold);padding:12px 18px;font-size:14.5px;color:var(--gold-light);font-style:italic;line-height:1.6}
+
+/* ---------------- TOC ---------------- */
+.toc-panel{background:var(--panel);border-radius:18px;padding:30px;margin:0 0 12px;border:1px solid var(--hair)}
+.toc-panel-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:#fff;margin-bottom:6px}
+.toc-panel-sub{font-size:14.5px;color:var(--muted);margin-bottom:22px;line-height:1.55}
+.toc-items{display:flex;flex-direction:column;gap:9px}
+.toc-item{display:flex;align-items:center;gap:16px;padding:14px 16px;background:rgba(255,255,255,.025);border-radius:11px;border:1px solid var(--hair);transition:all .2s}
+.toc-item:hover{border-color:rgba(200,161,80,.32);background:rgba(200,161,80,.05)}
+.toc-idx{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--gold);min-width:26px}
+.toc-info{flex:1}
+.toc-t{font-size:14.5px;font-weight:600;color:var(--text);display:block}
+.toc-s{font-size:12.5px;color:var(--muted);display:block;margin-top:2px}
+.toc-arr{color:var(--gold);font-size:15px}
+
+/* ---------------- OBJECTIVE ---------------- */
+.obj-panel{background:var(--panel);border-radius:18px;padding:34px 30px;margin:8px 0 14px;border:1px solid var(--hair)}
+.obj-kicker{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.obj-title{font-family:'Playfair Display',serif;font-size:25px;font-weight:600;color:#fff;margin-bottom:16px;line-height:1.32}
+.obj-text{font-size:15.5px;color:var(--muted);line-height:1.7;margin-bottom:24px}
+.obj-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:24px}
+.obj-stat{text-align:center;padding:20px 8px;background:rgba(255,255,255,.025);border-radius:12px;border:1px solid var(--hair)}
+.obj-stat b{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;display:block;margin-bottom:6px}
+.os1 b{color:var(--violet)}.os2 b{color:var(--gold-light)}.os3 b{color:var(--teal)}.os4 b{color:var(--coral)}
+.obj-stat small{font-size:11px;color:var(--muted);letter-spacing:.02em}
+.obj-note{background:rgba(255,255,255,.025);border-radius:11px;padding:18px 20px;border:1px solid var(--hair)}
+.obj-note-label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:9px;font-weight:600}
+.obj-note p{font-size:14px;color:var(--muted);line-height:1.6;margin:0}
+
+/* ---------------- DASHBOARD / INTENTION ---------------- */
+.lesson-dash{background:var(--panel);border-radius:18px;padding:30px;margin:0 0 12px;border:1px solid var(--hair)}
+.ld-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px}
+.ld-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.ld-chips{display:flex;gap:8px;flex-wrap:wrap}
+.ld-chip{font-size:11px;font-weight:500;padding:6px 13px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--hair);color:var(--muted);display:flex;align-items:center;gap:7px}
+.ld-dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.ld-sub{font-size:14.5px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.int-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.int-card{border-radius:14px;padding:20px 18px;border:1px solid var(--hair);background:rgba(255,255,255,.025);transition:all .25s;text-align:left}
+.int-card:hover{border-color:rgba(200,161,80,.32)}
+.int-card.selected{border-color:var(--gold);background:rgba(200,161,80,.07)}
+.int-idx{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--gold);display:block;margin-bottom:10px}
+.int-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:7px;line-height:1.3}
+.int-text{font-size:12.5px;color:var(--muted);line-height:1.55}
+
+/* ---------------- WORKBOOK ---------------- */
+.wb-section{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:30px;margin:0 0 12px}
+.wb-hdr{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;font-weight:600}
+.wb-title{font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:#fff;margin-bottom:14px}
+.wb-intro{font-size:14.5px;color:var(--muted);margin-bottom:22px;line-height:1.62}
+.wb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wb-field{display:flex;flex-direction:column;gap:8px}
+.wb-lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.wb-area{min-height:88px;width:100%;background:rgba(255,255,255,.04);border:1px solid var(--hair);border-radius:10px;padding:13px 15px;font-family:'Inter',sans-serif;font-size:14.5px;color:var(--text);line-height:1.6;resize:vertical;outline:none;transition:border-color .2s,box-shadow .2s}
+.wb-area:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,161,80,.12)}
+.wb-area::placeholder{color:var(--faint);font-size:13px}
+.wb-saved{font-size:10.5px;color:var(--muted);margin-top:12px;text-align:right;opacity:0;transition:opacity .3s;letter-spacing:.04em}
+.wb-saved.show{opacity:1}
+
+/* ---------------- EMPIRE SHIFT ---------------- */
+.shift-section{margin:0 0 12px}
+.shift-lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:9px;font-weight:600}
+.shift-sub{font-size:14.5px;color:var(--muted);margin-bottom:18px;line-height:1.55}
+.shift-cards-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.shift-c{border-radius:14px;overflow:hidden;border:1px solid var(--hair);background:var(--panel);transition:all .3s;display:flex;flex-direction:column}
+.shift-c:hover{border-color:rgba(200,161,80,.32)}
+.shift-c.flipped{border-color:var(--gold);background:linear-gradient(135deg,rgba(200,161,80,.1),var(--panel))}
+.shift-face{padding:18px;flex:1;display:flex;flex-direction:column;gap:10px}
+.st-old{background:rgba(240,121,107,.13);color:var(--coral);font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;border-radius:20px;width:fit-content}
+.st-new{background:rgba(79,203,147,.14);color:var(--sage);font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;border-radius:20px;display:none;width:fit-content}
+.shift-c.flipped .st-old{display:none}
+.shift-c.flipped .st-new{display:inline-block}
+.shift-thinking{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:#fff;line-height:1.35;flex:1}
+.shift-hint{font-size:10px;color:var(--faint);letter-spacing:.04em}
+.shift-c.flipped .shift-hint{display:none}
+.shift-check{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:12px;color:#1a1407;opacity:0;transform:scale(.6);transition:all .3s;align-self:flex-end;margin-top:auto}
+.shift-c.flipped .shift-check{opacity:1;transform:scale(1)}
+
+/* ---------------- QUIZ ---------------- */
+.quiz-block{background:var(--panel);border-radius:16px;padding:30px;margin:18px 0;border:1px solid var(--hair)}
+.quiz-num{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:600}
+.quiz-q{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:#fff;margin-bottom:20px;line-height:1.4}
+.quiz-opt{display:block;width:100%;text-align:left;padding:14px 18px;border-radius:11px;border:1px solid var(--hair);background:rgba(255,255,255,.03);color:var(--text);font-size:14.5px;margin-bottom:11px;transition:all .2s;line-height:1.5}
+.quiz-opt:hover:not(:disabled){border-color:rgba(200,161,80,.4);background:rgba(200,161,80,.05)}
+.quiz-opt.correct{border-color:var(--sage)!important;background:rgba(79,203,147,.12)!important;color:var(--sage)!important}
+.quiz-opt.wrong{border-color:var(--coral)!important;background:rgba(240,121,107,.1)!important;color:var(--coral)!important}
+.quiz-fb{display:none;margin-top:12px;padding:12px 16px;border-radius:9px;font-size:13px;line-height:1.55}
+.quiz-fb.show{display:block}
+.quiz-fb.ok{background:rgba(79,203,147,.12);color:var(--sage);border:1px solid rgba(79,203,147,.25)}
+.quiz-fb.no{background:rgba(240,121,107,.08);color:var(--coral);border:1px solid rgba(240,121,107,.2)}
+
+/* ---------------- SUMMARY ---------------- */
+.summary-box{background:var(--panel);border-radius:18px;padding:38px 34px;margin:8px 0 12px;border:1px solid var(--hair)}
+.summary-title{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;font-weight:600}
+.summary-item{display:flex;gap:18px;align-items:flex-start;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--hair)}
+.summary-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.sum-bullet{width:28px;height:28px;border-radius:50%;background:var(--gold);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:#1a1407;margin-top:2px}
+.sum-text{font-size:16px;color:var(--text);line-height:1.6}
+.sum-text strong{color:var(--gold-light);font-weight:600}
+
+/* ---------------- ACTION + REFLECTION + CTA ---------------- */
+.action-mission{background:linear-gradient(135deg,var(--panel),#1a140a);border:1px solid rgba(200,161,80,.25);border-radius:18px;padding:30px;margin:8px 0 12px}
+.am-lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;font-weight:600}
+.am-title{font-family:'Playfair Display',serif;font-size:21px;font-weight:600;color:#fff;margin-bottom:5px}
+.am-sub{font-size:14.5px;color:var(--muted);margin-bottom:18px;line-height:1.55}
+.am-area{width:100%;min-height:72px;background:rgba(255,255,255,.05);border:1px solid rgba(200,161,80,.28);border-radius:10px;padding:14px 16px;font-family:'Inter',sans-serif;font-size:15px;color:var(--text);line-height:1.6;resize:vertical;outline:none}
+.am-area:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,161,80,.12)}
+.am-area::placeholder{color:var(--faint);font-size:14px}
+
+.rj{background:var(--panel);border:1px solid var(--hair);border-radius:18px;padding:30px;margin:24px 0 0}
+.rj-lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;font-weight:600}
+.rj-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#fff;margin-bottom:16px;line-height:1.32}
+.rj-area{width:100%;min-height:100px;background:rgba(255,255,255,.04);border:1px solid var(--hair);border-radius:10px;padding:14px 16px;font-family:'Inter',sans-serif;font-size:15px;color:var(--text);line-height:1.7;resize:vertical;outline:none}
+.rj-area:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,161,80,.12)}
+.rj-area::placeholder{color:var(--faint);font-size:14px}
+.rj-note{font-size:12px;color:var(--faint);margin-top:12px;line-height:1.5}
+
+.chapter-cta{background:linear-gradient(135deg,var(--panel),#1a140a);border:1px solid rgba(200,161,80,.3);border-radius:18px;padding:42px 34px;text-align:center;margin:46px 0 0}
+.cta-pre{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:10px;font-weight:600}
+.cta-title{font-family:'Playfair Display',serif;font-size:29px;font-weight:600;color:var(--gold-light);margin-bottom:10px;line-height:1.22}
+.cta-sub{font-size:14.5px;color:var(--muted);margin:0}
+.footer-credit{text-align:center;font-size:12px;color:var(--faint);padding:46px 0 8px;line-height:1.75;border-top:1px solid var(--hair);margin-top:52px}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width:680px){
+  .yle{font-size:17px;border-radius:0}
+  .yle-body{padding:6px 20px 56px}
+  .yle-hero-inner{padding:64px 22px 56px}
+  .cover-title-main,.cover-title-gold{font-size:38px}
+  .cover-chapter-title{font-size:24px}
+  .cover-quote{font-size:16px}
+  .yle h2{font-size:26px}
+  .yle-pull{font-size:21px}
+  .superpowers,.bridge-grid,.int-cards,.shift-cards-row,.pillars-grid,.rb-grid{grid-template-columns:1fr}
+  .obj-stats,.wb-grid{grid-template-columns:1fr 1fr}
+  .vs-header{display:none}
+  .vs-row{grid-template-columns:1fr;border-bottom:none;padding:8px 0}
+  .vs-cell.mid{display:none}
+  .vs-cell.left{padding-bottom:4px}
+  .vs-cell.left::before{content:'Employee frame · ';color:var(--faint);font-size:11px}
+  .vs-cell.right{padding-top:4px;border-bottom:1px solid var(--hair);padding-bottom:16px}
+  .vs-cell.right::before{content:'Business frame · ';color:var(--gold);font-size:11px}
+  .pt-head,.pt-row,.pt-foot{grid-template-columns:120px 1fr 56px}
+  .it-head{display:none}
+  .it-row{grid-template-columns:1fr}
+  .it-stage{flex-direction:row;justify-content:flex-start;gap:10px;padding:16px 14px 4px}
+  .it-income{align-items:flex-start;text-align:left;padding-top:4px}
+}
+@media (max-width:440px){
+  .obj-stats,.wb-grid{grid-template-columns:1fr}
+}
+</style>
+
+<div class="yle" id="yleRoot">
+
+  <!-- HERO -->
+  <div class="yle-hero">
+    <div class="yle-hero-bg"></div>
+    <div class="yle-hero-grad"></div>
+    <div class="yle-hero-inner">
+      <div class="cover-eyebrow">Nurse Empire Academy · nurseempire.health</div>
+      <span class="cover-title-main">YOUR LICENSE,</span>
+      <span class="cover-title-gold">Your Empire</span>
+      <div class="cover-rule"></div>
+      <div class="cover-chapter-label">Chapter 2</div>
+      <div class="cover-chapter-title">You Are a Business</div>
+      <div class="cover-quote">"The shift that changes everything isn't a new job. It's a new way of seeing yourself."</div>
+      <div class="cover-byline">Alexandra Desbas, MSN, RN · Nurse Empire Academy</div>
+    </div>
+  </div>
+
+  <div class="yle-body">
+
+    <!-- DASHBOARD -->
+    <div class="lesson-dash reveal">
+      <div class="ld-header">
+        <div class="ld-label">Chapter 2 Dashboard</div>
+        <div class="ld-chips">
+          <div class="ld-chip"><div class="ld-dot"></div>Identity</div>
+          <div class="ld-chip"><div class="ld-dot"></div>Leverage</div>
+          <div class="ld-chip"><div class="ld-dot"></div>Income</div>
+          <div class="ld-chip"><div class="ld-dot"></div>Brand</div>
+        </div>
+      </div>
+      <div class="ld-sub">Before you begin — name what you came here to change. This intention shapes how you apply everything that follows.</div>
+      <div class="int-cards">
+        <button class="int-card" id="int-mindset" onclick="yleInt(this,'mindset')">
+          <span class="int-idx">01</span>
+          <div class="int-title">I want the mindset shift</div>
+          <div class="int-text">I keep introducing myself as an employee. I want to see myself — and describe myself — as a business with real options.</div>
+        </button>
+        <button class="int-card" id="int-stack" onclick="yleInt(this,'stack')">
+          <span class="int-idx">02</span>
+          <div class="int-title">I want to map my income</div>
+          <div class="int-text">I want to understand the income stack and figure out which stream I could realistically add alongside my current role first.</div>
+        </button>
+        <button class="int-card" id="int-brand" onclick="yleInt(this,'brand')">
+          <span class="int-idx">03</span>
+          <div class="int-title">I'm ready to build leverage</div>
+          <div class="int-text">I want options and a brand that works when I'm not looking — multiple conversations in play, not one offer I'm waiting on.</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- WORKBOOK -->
+    <div class="wb-section reveal">
+      <div class="wb-hdr">Chapter 2 Workbook</div>
+      <div class="wb-title">Your Business-Frame Notes</div>
+      <div class="wb-intro">Use these fields to move yourself from the employee frame to the business frame. Your answers become the raw material for your brand and your income stack. Notes save automatically to your browser.</div>
+      <div class="wb-grid">
+        <div class="wb-field">
+          <label class="wb-lbl">How I Introduce My Work Now</label>
+          <textarea class="wb-area" data-key="frame-old" placeholder="Write the sentence you currently use when someone asks what you do." oninput="yleSave('frame-old',this.value)"></textarea>
+        </div>
+        <div class="wb-field">
+          <label class="wb-lbl">My Business-Frame Reintroduction</label>
+          <textarea class="wb-area" data-key="frame-new" placeholder="Rewrite it as a clinical operations expert who provides services to clients." oninput="yleSave('frame-new',this.value)"></textarea>
+        </div>
+        <div class="wb-field">
+          <label class="wb-lbl">The Stream I Could Add First</label>
+          <textarea class="wb-area" data-key="stream" placeholder="Which income stream fits alongside your current role right now? (PRN, LNC, consulting...)" oninput="yleSave('stream',this.value)"></textarea>
+        </div>
+        <div class="wb-field">
+          <label class="wb-lbl">An Asset I've Never Leveraged</label>
+          <textarea class="wb-area" data-key="asset" placeholder="One skill, system, or relationship in your portfolio that the market would pay for." oninput="yleSave('asset',this.value)"></textarea>
+        </div>
+        <div class="wb-field" style="grid-column:1/-1">
+          <label class="wb-lbl">My 4–7 Active Conversations This Month</label>
+          <textarea class="wb-area" data-key="pipeline" placeholder="List the roles, clients, or opportunities you will keep in play at the same time." oninput="yleSave('pipeline',this.value)" style="min-height:64px"></textarea>
+        </div>
+      </div>
+      <div class="wb-saved" id="wbSaved">&#x2713; Notes saved to your browser</div>
+    </div>
+
+    <!-- EMPIRE SHIFT -->
+    <div class="shift-section reveal">
+      <div class="shift-lbl">Empire Shift</div>
+      <div class="shift-sub">Click each card to replace the employee frame with the business frame. Cards stay flipped when you return.</div>
+      <div class="shift-cards-row">
+        <div class="shift-c" onclick="yleFlip(this)">
+          <div class="shift-face">
+            <span class="st-old">Employee Frame</span><span class="st-new">Business Frame &#x2713;</span>
+            <div class="shift-thinking" data-old="I work at a hospital" data-new="I provide clinical services — and health systems are one of my clients">I work at a hospital</div>
+            <div class="shift-hint">Tap to shift &rarr;</div>
+            <div class="shift-check">&#x2713;</div>
+          </div>
+        </div>
+        <div class="shift-c" onclick="yleFlip(this)">
+          <div class="shift-face">
+            <span class="st-old">Employee Frame</span><span class="st-new">Business Frame &#x2713;</span>
+            <div class="shift-thinking" data-old="My worth is set by the pay scale" data-new="My worth is the market value of my skills — and the market pays more than the grid">My worth is set by the pay scale</div>
+            <div class="shift-hint">Tap to shift &rarr;</div>
+            <div class="shift-check">&#x2713;</div>
+          </div>
+        </div>
+        <div class="shift-c" onclick="yleFlip(this)">
+          <div class="shift-face">
+            <span class="st-old">Employee Frame</span><span class="st-new">Business Frame &#x2713;</span>
+            <div class="shift-thinking" data-old="Stability means one steady job" data-new="Stability means multiple streams no single employer can threaten">Stability means one steady job</div>
+            <div class="shift-hint">Tap to shift &rarr;</div>
+            <div class="shift-check">&#x2713;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc-panel reveal">
+      <div class="toc-panel-title">Table of Contents</div>
+      <div class="toc-panel-sub">Move through once as a class, then return to any section when you are ready to act.</div>
+      <div class="toc-items">
+        <a class="toc-item" data-target="objective"><span class="toc-idx">00</span><div class="toc-info"><span class="toc-t">Chapter Objective</span><span class="toc-s">What you will know by the end of this chapter</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s01"><span class="toc-idx">01</span><div class="toc-info"><span class="toc-t">Let's Start With a Question</span><span class="toc-s">Two ways of seeing the same career</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s02"><span class="toc-idx">02</span><div class="toc-info"><span class="toc-t">The Employee Trap</span><span class="toc-s">Why it's not your fault — and how to leave it</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s03"><span class="toc-idx">03</span><div class="toc-info"><span class="toc-t">The Four Pillars</span><span class="toc-s">What thinking like a business actually means</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s04"><span class="toc-idx">04</span><div class="toc-info"><span class="toc-t">The Application Strategy</span><span class="toc-s">Why options are your only leverage</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s05"><span class="toc-idx">05</span><div class="toc-info"><span class="toc-t">The Income Stack</span><span class="toc-s">Three honest stages of building</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s06"><span class="toc-idx">06</span><div class="toc-info"><span class="toc-t">Resume vs Brand</span><span class="toc-s">Two tools, two jobs</span></div><span class="toc-arr">&rarr;</span></a>
+        <a class="toc-item" data-target="s07"><span class="toc-idx">07</span><div class="toc-info"><span class="toc-t">The Reframe</span><span class="toc-s">Your career is a portfolio, not a path</span></div><span class="toc-arr">&rarr;</span></a>
+      </div>
+    </div>
+
+    <!-- OBJECTIVE -->
+    <div class="obj-panel reveal" id="objective">
+      <div class="obj-kicker">Chapter 2 Objective</div>
+      <div class="obj-title">By the end of this chapter, you will see yourself as a business — and know the four shifts that make it real.</div>
+      <div class="obj-text">We move from the employee frame to the business frame, name the four pillars of the nurse-as-business model, build the strategic application pipeline that gives you negotiating leverage, walk the three-stage income stack, and separate the two tools every professional needs: a resume and a brand.</div>
+      <div class="obj-stats">
+        <div class="obj-stat os1"><b>4</b><small>Business Pillars</small></div>
+        <div class="obj-stat os2"><b>4–7</b><small>Active Conversations</small></div>
+        <div class="obj-stat os3"><b>3</b><small>Income Stages</small></div>
+        <div class="obj-stat os4"><b>$30K+</b><small>Stage 3 Monthly</small></div>
+      </div>
+      <div class="obj-note">
+        <div class="obj-note-label">How to use this chapter</div>
+        <p>This chapter is about identity before tactics. Read it once to make the shift in how you see yourself — then use the workbook to rewrite how you describe your work and choose the first stream you will add. The tactics in later chapters only land once this frame is in place.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 01 -->
+    <div id="s01"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">01</span><span class="yle-sec-label">Opening</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>Let's Start With a Question</h2>
+      <p class="yle-lead">When someone asks what you do for a living — what do you say?</p>
+      <p>Most nurses answer: "I'm a nurse at [facility name]." That framing communicates — without you meaning it to — that your value is defined by where you work, your income comes from one source, and your schedule is someone else's decision.</p>
+      <p>What if the answer was: <strong>"I'm a clinical operations expert. I provide nursing services to health systems, legal teams, and private clients."</strong> Same background. Completely different frame — and a completely different set of possibilities.</p>
+    </div>
+
+    <div class="fig-label reveal">Figure 1 — Two Ways of Seeing the Same Career</div>
+    <div class="vs-table reveal">
+      <div class="vs-header">
+        <div class="vs-h-cell">The Employee Frame</div>
+        <div class="vs-h-cell">vs</div>
+        <div class="vs-h-cell r">The Business Frame</div>
+      </div>
+      <div class="vs-row"><div class="vs-cell left">"I work at a hospital."</div><div class="vs-cell mid">&rarr;</div><div class="vs-cell right">"I provide clinical services. Hospitals are one of my clients."</div></div>
+      <div class="vs-row"><div class="vs-cell left">Income from one employer</div><div class="vs-cell mid">&rarr;</div><div class="vs-cell right">Income from multiple clients and streams</div></div>
+      <div class="vs-row"><div class="vs-cell left">Schedule set by the facility</div><div class="vs-cell mid">&rarr;</div><div class="vs-cell right">Schedule negotiated on your terms</div></div>
+      <div class="vs-row"><div class="vs-cell left">Worth defined by a pay scale</div><div class="vs-cell mid">&rarr;</div><div class="vs-cell right">Worth defined by market value of your skills</div></div>
+      <div class="vs-row"><div class="vs-cell left">Stability = one job</div><div class="vs-cell mid">&rarr;</div><div class="vs-cell right">Stability = multiple streams no employer can threaten</div></div>
+    </div>
+    <div class="fig-note reveal">Being an employee is not wrong. This is about choosing your frame — not abandoning your career.</div>
+
+    <div class="callout">
+      <strong>The Shift</strong>
+      From "I work at a hospital" to "I provide clinical services, and health systems are one of my clients." Same person. Different possibilities.
+    </div>
+
+    <!-- SECTION 02 -->
+    <div id="s02"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">02</span><span class="yle-sec-label">The Employee Trap</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>The Employee Trap — And Why It's Not Your Fault</h2>
+      <p>Nobody went into nursing school thinking about revenue streams. But the system trained us to be very good employees and not very good advocates for ourselves financially.</p>
+      <ul class="clist">
+        <li><strong>Loyalty over leverage.</strong> We were taught loyalty to a facility meant something — even when that facility floated us to units we'd never worked.</li>
+        <li><strong>Credentials over market value.</strong> We measured worth in years and certifications — not in what the open market would pay for those skills.</li>
+        <li><strong>Passive income thinking.</strong> We saw income as something that happened to us, not something we could actively build.</li>
+      </ul>
+      <p>A nurse who sees herself as an employee is easier to retain, easier to underpay, and easier to overwork than a nurse who sees herself as a skilled professional with real options. Once you see it, you cannot unsee it. And once you cannot unsee it, you make different decisions.</p>
+    </div>
+
+    <!-- SECTION 03 -->
+    <div id="s03"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">03</span><span class="yle-sec-label">The Four Pillars</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>What "Thinking Like a Business" Actually Means</h2>
+      <p>Business thinking is not about becoming a different person. It is four specific shifts — and you can start making any of them today.</p>
+    </div>
+
+    <div class="fig-label reveal">Figure 2 — The Four Pillars of the Nurse-as-Business Model</div>
+    <div class="pillars-grid reveal">
+      <div class="pillar-card"><div class="pillar-top pt1"></div><div class="pillar-body"><div class="pillar-num pn1">01</div><div class="pillar-title">Multiple Revenue Streams</div><div class="pillar-desc">No single employer controls your entire income. When one stream slows, the others hold you. That is real stability.</div></div></div>
+      <div class="pillar-card"><div class="pillar-top pt2"></div><div class="pillar-body"><div class="pillar-num pn2">02</div><div class="pillar-title">Jobs vs Clients</div><div class="pillar-desc">A job owns your time. A client engages your expertise. PRN work, 1099 consulting, LNC cases — these are client relationships.</div></div></div>
+      <div class="pillar-card"><div class="pillar-top pt3"></div><div class="pillar-body"><div class="pillar-num pn3">03</div><div class="pillar-title">Invest in Yourself</div><div class="pillar-desc">Every credential and skill you build returns value to you — not your employer. The return compounds for you.</div></div></div>
+      <div class="pillar-card"><div class="pillar-top pt4"></div><div class="pillar-body"><div class="pillar-num pn4">04</div><div class="pillar-title">Protect Your Assets</div><div class="pillar-desc">Your license and your health are your most important business assets. A business declines what does not serve it.</div></div></div>
+    </div>
+    <div class="fig-note reveal">These four pillars apply whether you are building a full independent practice or simply adding one income stream alongside your current position.</div>
+
+    <!-- SECTION 04 -->
+    <div id="s04"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">04</span><span class="yle-sec-label">The Application Strategy</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>On Applying to Multiple Things at Once — Yes, That's the Strategy</h2>
+      <p>Leverage in any negotiation only exists when you have real alternatives. The nurse waiting on one offer accepts whatever terms are offered. The nurse with three conversations in play can negotiate — and occasionally walk away.</p>
+    </div>
+
+    <div class="fig-label reveal">Figure 3 — The Strategic Application Pipeline</div>
+    <div class="pipeline-table reveal">
+      <div class="pt-head"><span>Category</span><span>What It Means</span><span>Count</span></div>
+      <div class="pt-row"><div class="pt-cell pt-cat" style="color:var(--violet)">Stretch Roles</div><div class="pt-cell">Slightly above your current level — send because the upside is worth it and the fit is strong enough to happen.</div><div class="pt-count" style="color:var(--violet)">1–2</div></div>
+      <div class="pt-row"><div class="pt-cell pt-cat" style="color:var(--gold-light)">Core-Fit Roles</div><div class="pt-cell">Your background maps directly. Invest your best tailoring energy here. Highest probability applications.</div><div class="pt-count">2–3</div></div>
+      <div class="pt-row"><div class="pt-cell pt-cat" style="color:var(--teal)">Backup Roles</div><div class="pt-cell">Solid positions you would genuinely accept. A strategic backup that funds your bills while you keep building.</div><div class="pt-count" style="color:var(--teal)">1–2</div></div>
+      <div class="pt-foot"><div class="l">Always keep active</div><div class="m">Tailor each application. Volume with intention — not spray and pray. Keep real conversations going.</div><div class="big">4–7</div></div>
+    </div>
+    <div class="fig-note reveal">The nurse with options can negotiate. The nurse waiting on one offer cannot.</div>
+
+    <!-- SECTION 05 -->
+    <div id="s05"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">05</span><span class="yle-sec-label">The Income Stack</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>The Income Stack — Three Honest Stages of Building</h2>
+      <p>Most nurses who make this transition successfully do not quit everything and start over. They add. One stream alongside the current income. Then another. That is how real stability gets built — not by destroying the foundation, but by widening it.</p>
+    </div>
+
+    <div class="fig-label reveal">Figure 4 — The Nurse Empire Income Stack · Three Stages</div>
+    <div class="income-table reveal">
+      <div class="it-head"><span>Stage</span><span>Primary Income</span><span>Streams Being Added</span><span>Monthly Gross</span></div>
+      <div class="it-row">
+        <div class="it-stage"><div class="it-badge sb1">S1</div><div class="it-stage-name">Building</div></div>
+        <div class="it-cell">Keep current W-2 as stability floor</div>
+        <div class="it-cell">+ Remote per diem (UM, care coordination, telehealth) at $50–$90/hr<br>+ First LNC case review</div>
+        <div class="it-income si1">$1,500–$3,500<small>added monthly</small></div>
+      </div>
+      <div class="it-row">
+        <div class="it-stage"><div class="it-badge sb2">S2</div><div class="it-stage-name">Transitioning</div></div>
+        <div class="it-cell">Non-traditional role ($95K–$185K) or PRN portfolio replacing the W-2</div>
+        <div class="it-cell">+ 1–2 LNC cases/month at $150–$350/hr<br>+ Building a digital product or consulting one-pager</div>
+        <div class="it-income si2">$11K–$18K<small>total monthly gross</small></div>
+      </div>
+      <div class="it-row">
+        <div class="it-stage"><div class="it-badge sb3">S3</div><div class="it-stage-name">The Empire</div></div>
+        <div class="it-cell">Anchor salaried role providing stability and benefits</div>
+        <div class="it-cell">+ PRN shifts + LNC practice + course / digital income + consulting retainers</div>
+        <div class="it-income si3">$16K–$30K+<small>total monthly gross</small></div>
+      </div>
+    </div>
+    <div class="fig-note reveal">All figures are pre-tax gross income estimates based on 2026 market rates. See Chapter 4 for the full financial model before making any decisions.</div>
+
+    <div class="callout">
+      <strong>The Most Important Thing About This Chart</strong>
+      You do not have to reach Stage 3 to make this worth doing. A nurse who moves from Stage 1 to Stage 2 in twelve months has already changed her financial life.
+    </div>
+
+    <!-- SECTION 06 -->
+    <div id="s06"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">06</span><span class="yle-sec-label">Resume vs Brand</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>Your Resume Gets You in the Room. Your Brand Keeps You There.</h2>
+      <p>These are two completely different tools serving two completely different purposes — and most nurses only have one of them.</p>
+    </div>
+
+    <div class="fig-label reveal">Figure 5 — Resume vs Brand: Two Tools, Two Jobs</div>
+    <div class="rb-grid reveal">
+      <div class="rb-card resume">
+        <div class="rb-top resume"></div>
+        <div class="rb-cbody">
+          <div class="rb-title">Your Resume</div>
+          <span class="rb-sub">The Application Tool</span>
+          <div class="rb-item"><div class="rb-dot"></div><span>Backward-looking — describes what you have done</span></div>
+          <div class="rb-item"><div class="rb-dot"></div><span>Works only when actively applying to something</span></div>
+          <div class="rb-item"><div class="rb-dot"></div><span>Tailored for one specific role at a time</span></div>
+          <div class="rb-item"><div class="rb-dot"></div><span>Gets you the interview</span></div>
+          <div class="rb-item"><div class="rb-dot"></div><span>Lives in a PDF on a recruiter's screen</span></div>
+          <div class="rb-cnote">Chapter 6 covers ATS optimization and resume strategy in full.</div>
+        </div>
+      </div>
+      <div class="rb-card brand">
+        <div class="rb-top brand"></div>
+        <div class="rb-cbody">
+          <div class="rb-title">Your Brand</div>
+          <span class="rb-sub">The Compounding Asset</span>
+          <div class="rb-item"><div class="rb-dot"></div><span>Forward-looking — communicates who you are becoming</span></div>
+          <div class="rb-item"><div class="rb-dot"></div><span>Works all the time — even when you are not looking</span></div>
+          <div class="rb-item"><div class="rb-dot"></div><span>Builds cumulatively across every post and interaction</span></div>
+          <div class="rb-item"><div class="rb-dot"></div><span>Gets you the referral, warm intro, inbound opportunity</span></div>
+          <div class="rb-item"><div class="rb-dot"></div><span>Lives in the mind of every person in your network</span></div>
+          <div class="rb-cnote">Chapter 10 covers LinkedIn SEO and personal brand strategy in full.</div>
+        </div>
+      </div>
+    </div>
+    <div class="fig-note reveal">Both matter. At different moments. The mistake is having only one.</div>
+
+    <!-- SECTION 07 -->
+    <div id="s07"></div>
+    <div class="yle-sec"><span class="yle-sec-idx">07</span><span class="yle-sec-label">The Reframe</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read">
+      <h2>The Reframe That Changes Everything</h2>
+      <p>You have been taught to see your career as a path — a linear progression with income moving slowly upward. But there is another way to see it.</p>
+      <p class="yle-pull">Your career is not a path. It is a portfolio.</p>
+      <p>Every skill you have built, every system you have learned, every stakeholder relationship you have navigated — all of it is an asset sitting in your portfolio, largely unleveraged, waiting for someone to show you how to deploy it. This course is that someone.</p>
+    </div>
+
+    <div class="key-point">
+      <p>You are not starting over. You are a skilled operator with a deep portfolio of clinical and business assets who is <em>finally learning how to value them the way the market does.</em> That is a very different story. And it is the true one.</p>
+    </div>
+
+    <!-- KNOWLEDGE CHECKS -->
+    <div class="yle-sec"><span class="yle-sec-idx">08</span><span class="yle-sec-label">Knowledge Checks</span><span class="yle-sec-line"></span></div>
+    <div class="yle-read"><h2>Confirm You Have the Frame</h2></div>
+
+    <div class="quiz-block">
+      <div class="quiz-num">Quick Check 1</div>
+      <div class="quiz-q">What does "thinking like a business" actually require, according to this chapter?</div>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">Quitting your W-2 job and registering a company before anything else.</button>
+      <button class="quiz-opt" data-correct="true" onclick="yleAnswer(this)">Making four specific shifts — multiple revenue streams, jobs vs clients, investing in yourself, and protecting your assets.</button>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">Earning an MBA so employers take your financial decisions seriously.</button>
+      <div class="quiz-fb"></div>
+    </div>
+
+    <div class="quiz-block">
+      <div class="quiz-num">Quick Check 2</div>
+      <div class="quiz-q">Why does the chapter recommend keeping 4–7 applications or conversations active at once?</div>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">Because most applications get rejected, so volume is the only thing that works.</button>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">Because employers expect nurses to apply everywhere at the same time.</button>
+      <button class="quiz-opt" data-correct="true" onclick="yleAnswer(this)">Because leverage in a negotiation only exists when you have real alternatives — options are what let you negotiate or walk away.</button>
+      <div class="quiz-fb"></div>
+    </div>
+
+    <div class="quiz-block">
+      <div class="quiz-num">Quick Check 3</div>
+      <div class="quiz-q">What is the difference between your resume and your brand?</div>
+      <button class="quiz-opt" data-correct="true" onclick="yleAnswer(this)">The resume is backward-looking and works only while you are applying; the brand is forward-looking and works all the time, even when you are not looking.</button>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">They are the same thing — a brand is just a nicer-looking resume.</button>
+      <button class="quiz-opt" data-correct="false" onclick="yleAnswer(this)">Once you build a brand, you no longer need a resume at all.</button>
+      <div class="quiz-fb"></div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-box reveal">
+      <div class="summary-title">Chapter 2 — The Key Points</div>
+      <div class="summary-item"><div class="sum-bullet">1</div><div class="sum-text"><strong>The employee frame limits you.</strong> The business frame opens things up. Same license, same skills, completely different possibilities.</div></div>
+      <div class="summary-item"><div class="sum-bullet">2</div><div class="sum-text"><strong>Four pillars:</strong> multiple revenue streams, jobs vs clients, investing in yourself, protecting your license and health.</div></div>
+      <div class="summary-item"><div class="sum-bullet">3</div><div class="sum-text"><strong>Apply to multiple things simultaneously.</strong> Always have 4–7 active conversations in play. Options are your only leverage.</div></div>
+      <div class="summary-item"><div class="sum-bullet">4</div><div class="sum-text"><strong>The income stack builds in stages.</strong> Add one stream. Get it working. Then add the next. Never blow up stability first.</div></div>
+      <div class="summary-item"><div class="sum-bullet">5</div><div class="sum-text"><strong>Resume gets you in the room. Brand keeps you there.</strong> Both matter, at different moments.</div></div>
+      <div class="summary-item"><div class="sum-bullet">6</div><div class="sum-text"><strong>You are not starting over.</strong> You are deploying a portfolio of assets that have been waiting for this moment.</div></div>
+    </div>
+
+    <!-- ACTION MISSION -->
+    <div class="action-mission">
+      <div class="am-lbl">Action Mission · Chapter 2</div>
+      <div class="am-title">Rewrite how you introduce yourself</div>
+      <div class="am-sub">Write the one sentence you will use this week when someone asks what you do — in the business frame. Then say it out loud to one person.</div>
+      <textarea class="am-area" data-key="action" placeholder="I'm a clinical operations expert. I provide..." oninput="yleSave('action',this.value)"></textarea>
+    </div>
+
+    <!-- CTA -->
+    <div class="chapter-cta">
+      <div class="cta-pre">Complete the Chapter 2 Workbook before moving forward</div>
+      <div class="cta-title">Continue to Chapter 3 — Open for Business</div>
+      <p class="cta-sub">The LLC. The bank account. The contracts. The legal foundation that makes all of this real.</p>
+    </div>
+
+    <!-- REFLECTION JOURNAL -->
+    <div class="rj">
+      <div class="rj-lbl">Reflection Journal · Chapter 2</div>
+      <div class="rj-title">Where have you been living in the employee frame — and what would change if you stopped?</div>
+      <textarea class="rj-area" data-key="reflection" placeholder="Write your honest reflection here. Where did the business frame feel true? Where did it feel uncomfortable — and what does that discomfort tell you?" oninput="yleSave('reflection',this.value)"></textarea>
+      <div class="rj-note">Your reflection saves automatically. Return to it after Chapter 3 and notice what has shifted.</div>
+    </div>
+
+    <div class="footer-credit">
+      Your License, Your Empire · Chapter 2 · Alexandra Desbas, MSN, RN · Nurse Empire Academy<br>
+      &copy; 2026 Nurse Empire Academy. All rights reserved. For enrolled students only.<br>
+      Income figures are pre-tax gross estimates based on 2026 market rates and vary by market, experience, and specialty.
+    </div>
+
+  </div><!-- /yle-body -->
+</div><!-- /yle -->
+
+<script>
+(function(){
+  var root = document.getElementById('yleRoot');
+  if(!root) return;
+  root.classList.add('yle-anim');
+
+  /* SCROLL REVEAL — progressive enhancement; content can NEVER stay hidden */
+  var revEls = root.querySelectorAll('.reveal');
+  function revealAll(){
+    root.classList.add('yle-shown');
+    root.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('visible'); });
+    root.querySelectorAll('.pillar-card').forEach(function(c){ c.classList.add('animated'); });
+  }
+  if('IntersectionObserver' in window){
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); ro.unobserve(e.target); } });
+    },{threshold:0.12});
+    revEls.forEach(function(el){ ro.observe(el); });
+    setTimeout(revealAll, 1100);
+    window.addEventListener('scroll', revealAll, { once:true, passive:true });
+  } else {
+    revealAll();
+  }
+
+  /* TOC SMOOTH SCROLL (no scrollIntoView) */
+  root.querySelectorAll('.toc-item').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var t = document.getElementById(a.getAttribute('data-target'));
+      if(t){
+        var y = t.getBoundingClientRect().top + window.pageYOffset - 24;
+        window.scrollTo({ top:y, behavior:'smooth' });
+      }
+    });
+  });
+
+  /* STAGGERED PILLAR ANIMATION */
+  var pillars = root.querySelector('.pillars-grid');
+  if(pillars && 'IntersectionObserver' in window){
+    var pObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){
+        root.querySelectorAll('.pillar-card').forEach(function(c,i){ setTimeout(function(){ c.classList.add('animated'); }, i*130); });
+        pObs.disconnect();
+      }});
+    },{threshold:0.2});
+    pObs.observe(pillars);
+  }
+
+  /* QUIZ */
+  window.yleAnswer = function(btn){
+    var block = btn.closest('.quiz-block');
+    block.querySelectorAll('.quiz-opt').forEach(function(o){ o.disabled=true; o.classList.remove('correct','wrong'); });
+    var ok = btn.getAttribute('data-correct') === 'true';
+    btn.classList.add(ok ? 'correct' : 'wrong');
+    if(!ok){ var right = block.querySelector('.quiz-opt[data-correct="true"]'); if(right) right.classList.add('correct'); }
+    var fb = block.querySelector('.quiz-fb');
+    fb.className = 'quiz-fb show ' + (ok ? 'ok' : 'no');
+    fb.textContent = ok ? '\u2713 Correct — that is the business-owner answer.' : 'Not quite. Review the highlighted answer and connect it to the concept before moving on.';
+  };
+
+  /* INTENTION */
+  window.yleInt = function(card,type){
+    root.querySelectorAll('.int-card').forEach(function(c){ c.classList.remove('selected'); });
+    card.classList.add('selected');
+    try{ localStorage.setItem('nea_ch2_intention', type); }catch(e){}
+  };
+
+  /* EMPIRE SHIFT */
+  window.yleFlip = function(card){
+    var t = card.querySelector('.shift-thinking');
+    card.classList.toggle('flipped');
+    if(t) t.textContent = card.classList.contains('flipped') ? t.getAttribute('data-new') : t.getAttribute('data-old');
+    try{
+      var s = [];
+      root.querySelectorAll('.shift-c').forEach(function(c,i){ if(c.classList.contains('flipped')) s.push(i); });
+      localStorage.setItem('nea_ch2_shifts', JSON.stringify(s));
+    }catch(e){}
+  };
+
+  /* WORKBOOK AUTO-SAVE */
+  window.yleSave = function(key,val){
+    try{ localStorage.setItem('nea_ch2_'+key, val); }catch(e){}
+    var n = document.getElementById('wbSaved');
+    if(n){ n.classList.add('show'); clearTimeout(n._t); n._t = setTimeout(function(){ n.classList.remove('show'); }, 1800); }
+  };
+
+  /* LOAD SAVED STATE */
+  try{
+    root.querySelectorAll('[data-key]').forEach(function(el){
+      var v = localStorage.getItem('nea_ch2_'+el.getAttribute('data-key'));
+      if(v) el.value = v;
+    });
+    var intent = localStorage.getItem('nea_ch2_intention');
+    if(intent){ var ie = document.getElementById('int-'+intent); if(ie) ie.classList.add('selected'); }
+    var shifts = JSON.parse(localStorage.getItem('nea_ch2_shifts') || '[]');
+    root.querySelectorAll('.shift-c').forEach(function(c,i){
+      if(shifts.indexOf(i) !== -1){
+        c.classList.add('flipped');
+        var t = c.querySelector('.shift-thinking');
+        if(t) t.textContent = t.getAttribute('data-new');
+      }
+    });
+  }catch(e){}
+})();
+</script>
+<!-- =========================== PASTE END =========================== -->
+
+</body>
+</html>
